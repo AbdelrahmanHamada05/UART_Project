@@ -1,0 +1,281 @@
+m255
+K4
+z2
+Z0 !s99 nomlopt
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+R0
+!s11f vlog 2021.1 2021.01, Jan 19 2021
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+dC:/Users/Hp/Desktop/Verification/Lab_2
+T_opt
+!s110 1787426439
+VblJH0`YG5oEz4[Al[]dD;1
+04 10 4 work UART_RX_tb fast 0
+=1-c46516098323-6a89f686-28e-4d8c
+!s124 OEM100
+o-quiet -auto_acc_if_foreign -work work +acc
+Z1 tCvgOpt 0
+n@_opt
+OL;O;2021.1;73
+vdata_sampling
+Z2 !s110 1787426408
+!i10b 1
+!s100 g=U1b5[`7;JFNg:m@lm3z0
+IKf]3h95X9>9_Aeml?3iFn0
+Z3 dC:/Users/Hp/Desktop/Abdelrahman_Hamada_UART_TX/UART_RX/RTL_Design
+w1787418758
+8data_samling.v
+Fdata_samling.v
+!i122 54
+L0 1 51
+Z4 VDg1SIo80bB@j0V0VzS_@n1
+Z5 OL;L;2021.1;73
+r1
+!s85 0
+31
+Z6 !s108 1787426408.000000
+Z7 !s107 stop_check_comp.v|stop_check.v|start_check.v|parity_check.v|edge_bit_counter.v|deserializer.v|data_samling.v|UART_RX_tb.sv|UART_RX.v|FSM.v|
+Z8 !s90 -reportprogress|300|FSM.v|UART_RX.v|UART_RX_tb.sv|data_samling.v|deserializer.v|edge_bit_counter.v|parity_check.v|start_check.v|stop_check.v|stop_check_comp.v|
+!i113 0
+Z9 o-L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R1
+vdeserializer
+R2
+!i10b 1
+!s100 O801NQARj`g;VFDP=ziia1
+IK]9a>0HVRG`4lW66h[@oC2
+R3
+w1787394565
+8deserializer.v
+Fdeserializer.v
+!i122 54
+L0 1 23
+R4
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 0
+R9
+R1
+vedge_bit_counter
+R2
+!i10b 1
+!s100 ]JAk`maAN9;l]2VLSCejb3
+I=lc52I_Xo<Ta?8O`;VF422
+R3
+w1787423305
+8edge_bit_counter.v
+Fedge_bit_counter.v
+!i122 54
+L0 1 32
+R4
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 0
+R9
+R1
+vFSM
+R2
+!i10b 1
+!s100 3_[?3TD3^2IJzKjYYghgm3
+Il=4OY[_eo^`Ij3A4D<N[k3
+R3
+w1787424619
+8FSM.v
+FFSM.v
+!i122 54
+L0 1 155
+R4
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 0
+R9
+R1
+n@f@s@m
+vparity_check
+R2
+!i10b 1
+!s100 T?:_8fIXbg4Vmc7i_Hl8`2
+I88df=j`jeGcT8<>VP4IlP0
+R3
+w1787367060
+8parity_check.v
+Fparity_check.v
+!i122 54
+L0 1 21
+R4
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 0
+R9
+R1
+vstart_check
+R2
+!i10b 1
+!s100 ol4NOOOVFXc^g@iXS^]6I3
+IH@3WHa^SMYKjeDC[J6fQg3
+R3
+w1786992838
+8start_check.v
+Fstart_check.v
+!i122 54
+L0 1 27
+R4
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 0
+R9
+R1
+vstop_check
+R2
+!i10b 1
+!s100 I01JFo_[Tf9YU68dB^lYo0
+IJFB9cI]k8a;K`_D7jhnL90
+R3
+w1787397957
+8stop_check.v
+Fstop_check.v
+!i122 54
+L0 1 29
+R4
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 0
+R9
+R1
+vstop_check_comp
+R2
+!i10b 1
+!s100 YbJzzPjB`4KfEbLhC=>nA0
+Io<mRDM9?g`UBQh`3eVNQ63
+R3
+w1787398206
+8stop_check_comp.v
+Fstop_check_comp.v
+!i122 54
+L0 1 11
+R4
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 0
+R9
+R1
+vUART_RX
+R2
+!i10b 1
+!s100 SlZ=PRB:XoW=ABC^LmkA;3
+Ic^e<T<FKWObijOBI`Q6Vl3
+R3
+w1787423311
+8UART_RX.v
+FUART_RX.v
+!i122 54
+L0 1 110
+R4
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 0
+R9
+R1
+n@u@a@r@t_@r@x
+vUART_RX_tb
+DXx6 sv_std 3 std 0 22 9oUSJO;AeEaW`l:M@^WG92
+R2
+!i10b 1
+!s100 ce?f<h^4D<CN?D3g`T`jV2
+I4P0l?E=0nVUI]GhmC[_l43
+S1
+R3
+w1787426401
+8UART_RX_tb.sv
+FUART_RX_tb.sv
+!i122 54
+L0 3 199
+R4
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 0
+R9
+R1
+n@u@a@r@t_@r@x_tb

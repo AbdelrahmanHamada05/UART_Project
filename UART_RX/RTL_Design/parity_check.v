@@ -14,17 +14,7 @@ always @(posedge CLK or negedge RST) begin
         par_err <= 1'd0;
     end
     else if(par_check_en) begin
-        calc_parity_bit <= ;
-
-        if(sampled_bit != ((PAR_TYP)? (^P_DATA) : (~^P_DATA))) begin
-            par_err <= 1'd1;
-        end
-        else begin
-            par_err <= 1'd0;
-        end
-    end
-    else begin
-        par_err <= 1'd0;
+        par_err <= (sampled_bit != ((PAR_TYP)? (~^P_DATA) : (^P_DATA)));
     end
 end
 

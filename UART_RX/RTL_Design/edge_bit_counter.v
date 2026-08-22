@@ -2,8 +2,8 @@ module edge_bit_counter(
     input wire CLK,
     input wire RST,
     input wire enable,
-    input wire [5:0] prescale,
 
+    input wire [5:0] prescale,
     output reg [4:0] edge_cnt,
     output reg [3:0] bit_cnt
 );

@@ -1,0 +1,15 @@
+C:/Users/Hp/Desktop/Abdelrahman_Hamada_UART_TX/UART_RX/RTL_Design/parity_check.v {1 {vlog -work work -vopt -stats=none C:/Users/Hp/Desktop/Abdelrahman_Hamada_UART_TX/UART_RX/RTL_Design/parity_check.v
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling module parity_check
+
+Top level modules:
+	parity_check
+
+} {} {}} C:/Users/Hp/Desktop/Abdelrahman_Hamada_UART_TX/UART_RX/RTL_Design/start_check.v {1 {vlog -work work -vopt -stats=none C:/Users/Hp/Desktop/Abdelrahman_Hamada_UART_TX/UART_RX/RTL_Design/start_check.v
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling module start_check
+
+Top level modules:
+	start_check
+
+} {} {}}

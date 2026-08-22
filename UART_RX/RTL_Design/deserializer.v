@@ -18,9 +18,6 @@ always @(posedge CLK or negedge RST) begin
         P_DATA[count] <= sampled_bit;
         count <= count + 3'b1;
     end
-    else begin
-        count <= 3'b0;
-    end
 end
 
 endmodule
