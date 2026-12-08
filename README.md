@@ -84,7 +84,7 @@ BUSY is asserted for the start, data, optional parity, and stop portions of a fr
 
 The receiver detects a low start level, checks it at the bit midpoint, samples the data bits, optionally checks parity, and checks that the stop bit is high. A successful frame produces data_valid at the end of the stop bit. Frames with a detected start glitch, parity error, or stop error are not marked valid.
 
-The edge/bit counter uses prescale to time the UART bit periods. The data sampler uses a three-sample majority decision for the supported oversampling settings above four; the prescale=4 path uses a single midpoint sample. The current RTL is designed around prescale values 4, 8, 16, and 32. There is no runtime range check, so the integration logic must provide one of these values and keep it stable during a frame.
+The edge/bit counter uses prescale to time the UART bit periods. The data sampler uses a three-sample majority decision for the supported oversampling settings above four; the prescale=4 path uses a single midpoint sample. The current RTL is designed around prescale values 4, 8, 16, and 32. There is no runtime range check, so the integration logic must provide one of these values and keep it stable during a frame. PAR_EN and PAR_TYP must also remain stable for the duration of each received frame.
 
 The start and stop checkers sample RX_IN directly at the calculated midpoint. The receiver's P_DATA output is in the CLK domain because sampling and deserialization are driven by CLK.
 
