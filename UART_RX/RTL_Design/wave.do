@@ -37,7 +37,9 @@ add wave -noupdate -expand -group DESERIALIZER /UART_RX_tb/DUT/deser/sampled_bit
 add wave -noupdate -expand -group DESERIALIZER /UART_RX_tb/DUT/deser/P_DATA
 add wave -noupdate -expand -group DESERIALIZER /UART_RX_tb/DUT/deser/count
 add wave -noupdate -group {START CHECK} /UART_RX_tb/DUT/start_chk/strt_check_en
-add wave -noupdate -group {START CHECK} /UART_RX_tb/DUT/start_chk/sampled_bit
+add wave -noupdate -group {START CHECK} /UART_RX_tb/DUT/start_chk/RX_IN
+add wave -noupdate -group {START CHECK} /UART_RX_tb/DUT/start_chk/edge_cnt
+add wave -noupdate -group {START CHECK} /UART_RX_tb/DUT/start_chk/strt_glitch
 add wave -noupdate -group {START CHECK} /UART_RX_tb/DUT/start_chk/strt_glitch
 add wave -noupdate -group {PARITY CHECK} /UART_RX_tb/DUT/par_chk/par_check_en
 add wave -noupdate -group {PARITY CHECK} /UART_RX_tb/DUT/par_chk/sampled_bit
@@ -45,7 +47,9 @@ add wave -noupdate -group {PARITY CHECK} /UART_RX_tb/DUT/par_chk/PAR_TYP
 add wave -noupdate -group {PARITY CHECK} /UART_RX_tb/DUT/par_chk/P_DATA
 add wave -noupdate -group {PARITY CHECK} /UART_RX_tb/DUT/par_chk/par_err
 add wave -noupdate -group {STOP CHECK} /UART_RX_tb/DUT/stop_chk/stp_check_en
-add wave -noupdate -group {STOP CHECK} /UART_RX_tb/DUT/stop_chk/sampled_bit
+add wave -noupdate -group {STOP CHECK} /UART_RX_tb/DUT/stop_chk/RX_IN
+add wave -noupdate -group {STOP CHECK} /UART_RX_tb/DUT/stop_chk/edge_cnt
+add wave -noupdate -group {STOP CHECK} /UART_RX_tb/DUT/stop_chk/prescale
 add wave -noupdate -group {STOP CHECK} /UART_RX_tb/DUT/stop_chk/stp_err
 TreeUpdate [SetDefaultTree]
 WaveRestoreCursors {{Cursor 1} {57999889 ps} 0}
