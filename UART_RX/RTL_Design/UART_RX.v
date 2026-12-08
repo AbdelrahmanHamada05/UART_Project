@@ -1,6 +1,6 @@
 module UART_RX(
     input wire CLK,
-    input wire RST,
+    input wire RST, // Active-low asynchronous reset
     input wire RX_IN,
     input wire [5:0] prescale,
     input wire PAR_EN,
@@ -101,12 +101,5 @@ stop_check stop_chk(
 
     .stp_err(Stop_Error)
 );
-
-// stop_check_comp stop_chk(
-//     .stp_check_en(stp_check_en),
-//     .sampled_bit(sampled_bit),
-        
-//     .stp_err(Stop_Error)
-// );
 
 endmodule
