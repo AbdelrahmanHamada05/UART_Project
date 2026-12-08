@@ -89,7 +89,11 @@ module UART_TX_tb;
                         data, i, expected_frame[i], TX_OUT);
             end
 
-            wait (BUSY === 1'b0);
+            for (i = 0; (BUSY !== 1'b0) && (i < 3); i = i + 1)
+                @(posedge CLK);
+            if (BUSY !== 1'b0)
+                $fatal(1, "BUSY did not return low after data %h", data);
+
             $display("[PASS] data=%h parity_enable=%b parity_type=%b",
                      data, parity_enable, parity_type);
         end
