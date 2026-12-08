@@ -104,7 +104,7 @@ Each script resolves its own directory, compiles an explicit source list, launch
 
 The transmitter testbench checks five frames covering no parity and both parity types. It also changes the input data and parity controls immediately after acceptance to verify that the accepted frame is held internally.
 
-The receiver testbench checks received data for prescale 8, 16, and 32, with even parity, odd parity, and no parity, as well as consecutive frames. It has bounded waits for data_valid and terminates with $fatal when an expected frame does not match. The explicit prescale=4 code path is not yet covered by this testbench.
+The receiver testbench checks received data at prescale 4, 8, 16, and 32, including even parity, odd parity, no parity, and consecutive frames. It has bounded waits for data_valid and terminates with $fatal when an expected frame does not match.
 
 ## Reports and verification status
 
