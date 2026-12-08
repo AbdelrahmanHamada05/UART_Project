@@ -1,0 +1,15 @@
+# Simulator work libraries and waveform output
+**/work/
+**/*.wlf
+**/transcript
+**/*.vvp
+**/vsim.wlf
+
+# Local build output
+**/build/
+
+# Editor temporary files
+*~
+*.swp
+*.swo
+.DS_Store
