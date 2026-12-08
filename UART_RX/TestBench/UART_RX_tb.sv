@@ -29,9 +29,13 @@ UART_RX DUT(
 );
 
 initial begin
-    CLK = 0; 
+    CLK = 1'b0;
+    wait (RX_CLK_PERIOD > 0.0);
+    forever begin
+        #(RX_CLK_PERIOD / 2.0);
+        CLK = ~CLK;
+    end
 end
-always #(RX_CLK_PERIOD / 2.0) CLK = ~CLK;
 
 task wait_for_data_valid;
     integer wait_cycles;
@@ -111,7 +115,6 @@ task send_frames_cons;
 endtask
 
 initial begin
-    CLK = 1'b0;
     RST = 1'b0;
     RX_IN = 1'b1;
     PAR_EN = 1'b0;
