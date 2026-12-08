@@ -197,7 +197,25 @@ initial begin
     end
 
     #(TX_CLK_PERIOD * 2);
-    
+
+    $display("\n--- Test 5: Prescale = 4 | Data: 0x69 | Even Parity ---");
+    prescale = 6'd4;
+    RX_CLK_PERIOD = TX_CLK_PERIOD / 4.0;
+    PAR_EN = 1'b1;
+    PAR_TYP = 1'b0;
+
+    send_frames(8'h69, PAR_EN, PAR_TYP);
+
+    if (P_DATA == 8'h69 && !Parity_Error && !Stop_Error) begin
+        $display("[PASS] Prescale 4: Received 0x%b accurately.", P_DATA);
+    end
+    else begin
+        $fatal(1, "Prescale 4 even-parity frame mismatch: received %h, ParErr=%b, StpErr=%b",
+               P_DATA, Parity_Error, Stop_Error);
+    end
+
+    #(TX_CLK_PERIOD * 2);
+
     prescale = 6'd16;
     RX_CLK_PERIOD = TX_CLK_PERIOD / 16.0;
     PAR_EN = 1'b1;
