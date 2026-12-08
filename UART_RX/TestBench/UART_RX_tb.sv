@@ -33,6 +33,20 @@ initial begin
 end
 always #(RX_CLK_PERIOD / 2.0) CLK = ~CLK;
 
+task wait_for_data_valid;
+    integer wait_cycles;
+    begin
+        wait_cycles = 0;
+        while ((data_valid !== 1'b1) && (wait_cycles < (prescale + 6))) begin
+            @(posedge CLK);
+            wait_cycles = wait_cycles + 1;
+        end
+        if (data_valid !== 1'b1) begin
+            $fatal(1, "UART_RX timed out waiting for data_valid (prescale=%0d)", prescale);
+        end
+    end
+endtask
+
 task send_frames;
     input [7:0] data;
     input par_en;
@@ -58,7 +72,7 @@ task send_frames;
 
     RX_IN = 1'b1;
 
-    wait(data_valid == 1'b1);
+    wait_for_data_valid();
     
 endtask
 
@@ -85,13 +99,14 @@ task send_frames_cons;
         #(TX_CLK_PERIOD);
     end
     RX_IN = 1'b1;
-    wait(data_valid == 1'b1);
+    wait_for_data_valid();
     RX_IN = 1'b0;
     if(P_DATA == data && !Parity_Error && !Stop_Error) begin
         $display("[PASS] Received 0x%b accurately.", P_DATA);
     end
     else begin
-        $display("[FAIL] Received 0x%b, ParErr: %b, StpErr: %b", P_DATA, Parity_Error, Stop_Error);
+        $fatal(1, "UART_RX mismatch: expected %h, received %h, ParErr=%b, StpErr=%b",
+               data, P_DATA, Parity_Error, Stop_Error);
     end
 endtask
 
@@ -121,7 +136,8 @@ initial begin
         $display("[PASS] Prescale 8: Received 0x%b accurately.", P_DATA);
     end
     else begin
-        $display("[FAIL] Prescale 8: Received 0x%b, ParErr: %b, StpErr: %b", P_DATA, Parity_Error, Stop_Error);
+        $fatal(1, "Prescale 8 even-parity frame mismatch: received %h, ParErr=%b, StpErr=%b",
+               P_DATA, Parity_Error, Stop_Error);
     end
 
     #(TX_CLK_PERIOD * 2);
@@ -140,7 +156,8 @@ initial begin
         $display("[PASS] Prescale 16: Received 0x%b accurately.", P_DATA);
     end
     else begin
-        $display("[FAIL] Prescale 16: Received 0x%b, ParErr: %b, StpErr: %b", P_DATA, Parity_Error, Stop_Error);
+        $fatal(1, "Prescale 16 odd-parity frame mismatch: received %h, ParErr=%b, StpErr=%b",
+               P_DATA, Parity_Error, Stop_Error);
     end
 
     #(TX_CLK_PERIOD * 2);
@@ -157,7 +174,8 @@ initial begin
         $display("[PASS] Prescale 32: Received 0x%b accurately.", P_DATA);
     end
     else begin
-        $display("[FAIL] Prescale 32: Received 0x%b, ParErr: %b, StpErr: %b", P_DATA, Parity_Error, Stop_Error);
+        $fatal(1, "Prescale 32 odd-parity frame mismatch: received %h, ParErr=%b, StpErr=%b",
+               P_DATA, Parity_Error, Stop_Error);
     end
 
     #(TX_CLK_PERIOD * 2);
@@ -174,7 +192,8 @@ initial begin
         $display("[PASS] Prescale 8: Received 0x%b accurately.", P_DATA);
     end
     else begin
-        $display("[FAIL] Prescale 8: Received 0x%b, ParErr: %b, StpErr: %b", P_DATA, Parity_Error, Stop_Error);
+        $fatal(1, "Prescale 8 no-parity frame mismatch: received %h, ParErr=%b, StpErr=%b",
+               P_DATA, Parity_Error, Stop_Error);
     end
 
     #(TX_CLK_PERIOD * 2);
