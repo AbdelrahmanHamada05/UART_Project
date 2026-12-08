@@ -73,8 +73,10 @@ start_check start_chk(
     .CLK(CLK),
     .RST(RST),
     .strt_check_en(strt_check_en),
-    .sampled_bit(sampled_bit),
-    
+    .RX_IN(RX_IN),
+    .edge_cnt(edge_cnt),
+    .prescale(prescale),
+
     .strt_glitch(strt_glitch)
 );
 
@@ -93,7 +95,7 @@ stop_check stop_chk(
     .CLK(CLK),
     .RST(RST),
     .stp_check_en(stp_check_en),
-    .sampled_bit(sampled_bit),
+    .RX_IN(RX_IN),
     .edge_cnt(edge_cnt),
     .prescale(prescale),
 
